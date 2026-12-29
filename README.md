@@ -115,27 +115,27 @@ Antes de los índices, la tabla conductora del historial de pagos era `productos
 Capturas de pantalla de MySQL Workbench con los resultados principales.
 
 ### 1. Vista `vw_estado_cartera`
-![Resultado de la vista vw_estado_cartera](<img width="1601" height="415" alt="01_vw_estado_cartera" src="https://github.com/user-attachments/assets/e2a1b7ef-2df4-4db1-9f20-6c3a32004602" />)
+![Resultado de la vista vw_estado_cartera](https://github.com/user-attachments/assets/e2a1b7ef-2df4-4db1-9f20-6c3a32004602)
 
 ### 2. Vista `vw_resumen_clientes`
-![Resultado de la vista vw_resumen_clientes](<img width="672" height="391" alt="02_vw_resumen_clientes" src="https://github.com/user-attachments/assets/6e493ca1-0345-4388-96b8-3b0c4c04ac0e" />)
+![Resultado de la vista vw_resumen_clientes](https://github.com/user-attachments/assets/6e493ca1-0345-4388-96b8-3b0c4c04ac0e)
 
 ### 3. Trigger de auditoría: registros generados en `auditoria_prestamos`
-![Registros de auditoría generados por el trigger](<img width="671" height="100" alt="03_trigger_auditoria" src="https://github.com/user-attachments/assets/87772097-0c38-4da0-8510-fc5a4431bf73" />)
+![Registros de auditoría generados por el trigger](https://github.com/user-attachments/assets/87772097-0c38-4da0-8510-fc5a4431bf73)
 
 ### 4. `sp_registrar_pago`: rechazo de pagos en préstamos Cancelado y Refinanciado
-![Mensajes de rechazo del procedimiento sp_registrar_pago](<img width="572" height="191" alt="04_sp_registrar_pago_rechazos" src="https://github.com/user-attachments/assets/b248441c-0633-4737-899c-83470ef44d2f" />)
+![Mensajes de rechazo del procedimiento sp_registrar_pago](https://github.com/user-attachments/assets/b248441c-0633-4737-899c-83470ef44d2f)
 
 ### 5. Tabla `resumen_mensual` generada por `sp_generar_resumen_mensual`
-![Tabla resumen_mensual con tres meses](<img width="880" height="137" alt="05_resumen_mensual" src="https://github.com/user-attachments/assets/421a8e7d-60ee-45f1-b9ba-1d8b5b837b63" />)
+![Tabla resumen_mensual con tres meses](https://github.com/user-attachments/assets/421a8e7d-60ee-45f1-b9ba-1d8b5b837b63)
 
 ### 6. Aging de cartera
-![Resultado de la consulta de aging de cartera](<img width="442" height="85" alt="06_aging_cartera" src="https://github.com/user-attachments/assets/761f1b43-f361-49a7-8c16-199074bc948f" />)
+![Resultado de la consulta de aging de cartera](https://github.com/user-attachments/assets/761f1b43-f361-49a7-8c16-199074bc948f)
 
 
 ### 7. Optimización: `EXPLAIN` antes y después de los índices
-![EXPLAIN antes de crear los índices](<img width="997" height="96" alt="07_explain_antes" src="https://github.com/user-attachments/assets/4a1dd6a1-69d2-447e-a386-d956bd134cc7" />)
-![EXPLAIN después de crear los índices](<img width="902" height="96" alt="08_explain_despues" src="https://github.com/user-attachments/assets/7118a3fa-ab50-4682-934e-cdd029fefd94" />)
+![EXPLAIN antes de crear los índices](https://github.com/user-attachments/assets/4a1dd6a1-69d2-447e-a386-d956bd134cc7)
+![EXPLAIN después de crear los índices](https://github.com/user-attachments/assets/7118a3fa-ab50-4682-934e-cdd029fefd94)
 
 ## Conclusiones
 
