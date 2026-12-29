@@ -1,6 +1,3 @@
-# fincore-sql
-Este repositorio contiene el desarrollo del ejercicio FinCore S.A.
-
 # Proyecto Avanzado SQL — FinCore S.A.
 
 Proyecto final del curso de SQL/MySQL (IPS Datax). Modela la cartera de créditos de una entidad financiera ficticia, **FinCore S.A.**, y construye sobre ella funciones, vistas, un trigger, procedimientos almacenados, índices y consultas analíticas.
@@ -8,6 +5,45 @@ Proyecto final del curso de SQL/MySQL (IPS Datax). Modela la cartera de crédito
 - **Motor:** MySQL 8.4 (Workbench)
 - **Base de datos:** `fincore_sa`
 - **Autor:** Miguel Camayo
+
+## Contexto y caso de negocio
+
+**FinCore S.A.** es una fintech latinoamericana que ofrece préstamos personales y empresariales. Sus datos (clientes, productos, préstamos y pagos) ya estaban cargados en MySQL, pero no existía ningún objeto de negocio construido sobre ellos: cada pregunta de la empresa había que resolverla a mano.
+
+### Problema
+
+La empresa necesita **controlar su cartera crediticia con seguridad y sin trabajo manual**. Sin una capa de lógica en la base de datos:
+
+- No hay una forma estándar de saber qué clientes están en mora ni qué tan grave es.
+- Registrar un pago puede dejar los datos a medias (el pago guardado pero el saldo sin actualizar) si algo falla en el camino.
+- Los cambios en los préstamos no dejan rastro, por lo que no se puede auditar quién cambió qué y cuándo.
+- Los reportes mensuales se arman a mano y pueden salir distintos cada vez.
+- Las consultas de los reportes pueden volverse lentas a medida que crece el volumen de datos.
+
+### Qué busca resolver el proyecto
+
+| Necesidad del negocio | Solución construida |
+|---|---|
+| Medir la gravedad de la mora con una política única | Función `fn_clasificar_mora` |
+| Consultar la cartera y los clientes sin repetir consultas largas | Vistas `vw_estado_cartera` y `vw_resumen_clientes` |
+| Auditar cambios en los préstamos | Trigger `trg_auditoria_estado` |
+| Registrar pagos de forma segura (todo o nada) | `sp_registrar_pago`, con transacción y manejo de errores |
+| Automatizar el reporte mensual | `sp_generar_resumen_mensual` |
+| Refinanciar un préstamo sin dejar datos inconsistentes | `sp_refinanciar_prestamo`, con transacción |
+| Apoyar decisiones de riesgo | Consultas analíticas: aging, top 5 de exposición, historial de pagos y reporte ejecutivo |
+| Mantener las consultas rápidas | Índices y análisis con `EXPLAIN` |
+
+### Desafíos encontrados
+
+- **Punto de partida:** este proyecto lo desarrollé al iniciar mi formación en SQL, así que conceptos como transacciones, triggers, manejo de errores y optimización eran nuevos para mí. Trabajé pieza por pieza: proponía cada solución, la revisaba con apoyo de IA y probaba el resultado en MySQL Workbench hasta entenderlo.
+- **Transacciones y errores:** asegurar que un pago o una refinanciación se guarden completos o no se guarden. Probé las fallas a propósito (préstamo inexistente, monto mayor al saldo, mes inválido) para comprobar que los datos no quedaran a medias.
+- **Detalles de la lógica:** por ejemplo, calcular el nuevo saldo antes del `UPDATE`, porque MySQL actualiza las columnas en el orden en que se escriben y el estado no se cancelaba al llegar el saldo a cero.
+- **Decisiones del negocio:** el enunciado no define algunas reglas (cómo medir la morosidad, qué cuota usar al refinanciar). Tomé una decisión razonable para cada una y la dejé escrita en la sección de supuestos.
+- **Optimización:** entender que un índice no siempre se usa. Con solo 47 pagos, MySQL prefiere ordenar a usar el índice, y la mejora real vino de que cambió la tabla que lidera la consulta.
+
+### Qué aprendí
+
+A diseñar lógica de negocio dentro de la base de datos, a probar cada objeto antes de darlo por bueno (incluyendo los casos de error) y a leer un plan de ejecución con `EXPLAIN`.
 
 ## Contenido del repositorio
 
